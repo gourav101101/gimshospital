@@ -1,4 +1,4 @@
-<nav class="mobile-app-bar" aria-label="Quick navigation">
+<nav class="mobile-app-bar {{ request()->routeIs('appointment*') ? 'mobile-app-bar--appointment-page' : '' }}" aria-label="Quick navigation">
   <a href="{{ route('home') }}" class="mobile-app-bar__item {{ request()->routeIs('home') ? 'is-active' : '' }}" aria-label="Home">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
     <span>Home</span>

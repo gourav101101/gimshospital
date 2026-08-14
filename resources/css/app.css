@@ -874,6 +874,36 @@ textarea.form-input {
     box-shadow: 0 0 0 4px var(--primary-100), 0 7px 18px rgba(21, 101, 192, 0.32);
   }
 
+  /* The booking page already contains the main action. Keep its navigation
+     compact so the raised Book button does not compete with the form. */
+  .mobile-app-bar--appointment-page .mobile-app-bar__appointment {
+    min-height: 52px;
+    justify-content: flex-end;
+    gap: 3px;
+    transform: none;
+  }
+
+  .mobile-app-bar--appointment-page .mobile-app-bar__appointment-icon {
+    width: 21px;
+    height: 21px;
+    margin: 0;
+    color: currentColor;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mobile-app-bar--appointment-page .mobile-app-bar__appointment-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+  }
+
+  .mobile-app-bar--appointment-page .mobile-app-bar__appointment.is-active .mobile-app-bar__appointment-icon {
+    box-shadow: none;
+  }
+
   .mobile-app-bar__emergency {
     color: #dc2626;
   }

@@ -21,11 +21,11 @@
   </section>
 
   <!-- ── Appointment Main ── -->
-  <section style="padding: 100px 0; background: var(--bg-light);">
+  <section class="appointment-section" style="padding: 100px 0; background: var(--bg-light);">
     <div class="container">
       <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: flex-start;" class="appointment-page-grid">
         <!-- Form Container -->
-        <div style="background: white; border-radius: var(--radius-xl); padding: 48px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-light);" id="appointment-form-container">
+        <div class="appointment-form-card" style="background: white; border-radius: var(--radius-xl); padding: 48px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-light);" id="appointment-form-container">
           <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
             <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--primary-100); display: flex; align-items: center; justify-content: center; color: var(--primary);">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -66,7 +66,7 @@
               </div>
               <div>
                 <label class="form-label">Age & Gender</label>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div class="appointment-age-gender" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                   <input name="age" type="number" class="form-input" placeholder="Age" min="1" max="120" value="{{ old('age') }}" />
                   <select name="gender" class="form-input">
                     <option value="">Gender</option>
@@ -158,7 +158,7 @@
         </div>
 
         <!-- Sidebar Info -->
-        <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="appointment-sidebar" style="display: flex; flex-direction: column; gap: 24px;">
           <!-- Emergency Card -->
           <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: var(--radius-xl); padding: 32px; color: white; box-shadow: var(--shadow-primary);">
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
@@ -224,8 +224,45 @@
       </div>
     </div>
     <style>
-      @media (max-width: 968px) { .appointment-page-grid { grid-template-columns: 1fr !important; } }
-      @media (max-width: 640px) { .appointment-form-row { grid-template-columns: 1fr !important; } }
+      @media (max-width: 968px) { .appointment-page-grid { grid-template-columns: 1fr !important; gap: 32px !important; } }
+      @media (max-width: 640px) {
+        .page-hero { padding: 42px 0 36px !important; }
+        .page-hero .breadcrumb { margin-bottom: 12px !important; font-size: 13px !important; }
+        .page-hero h1 { font-size: 34px !important; margin-bottom: 10px !important; }
+        .page-hero p { font-size: 15px !important; line-height: 1.55 !important; }
+        .appointment-section { padding: 32px 0 28px !important; }
+        .appointment-section .container { padding: 0 14px !important; }
+        .appointment-page-grid { gap: 24px !important; }
+        .appointment-form-card { padding: 24px 18px !important; border-radius: 16px !important; }
+        .appointment-form-row { grid-template-columns: 1fr !important; gap: 14px !important; }
+        .appointment-age-gender { grid-template-columns: minmax(76px, .7fr) 1fr !important; }
+        #appointment-form { gap: 18px !important; }
+        #appointment-form .form-input { min-height: 48px; padding: 12px 13px; font-size: 16px; }
+        #appointment-form textarea.form-input { min-height: 108px; }
+        #appointment-form .btn-lg { min-height: 52px; padding: 13px 16px; white-space: normal; font-size: 15px; }
+        .appointment-sidebar { gap: 16px !important; }
+        .appointment-sidebar > div { padding: 24px !important; border-radius: 16px !important; }
+        #appointment-success { padding: 24px 0 !important; }
+
+        /* On its own page, Book is a normal selected tab rather than a
+           floating action button above the browser's bottom edge. */
+        .mobile-app-bar--appointment-page .mobile-app-bar__appointment {
+          min-height: 52px; justify-content: flex-end; gap: 3px; transform: none;
+        }
+        .mobile-app-bar--appointment-page .mobile-app-bar__appointment-icon {
+          width: 21px; height: 21px; margin: 0; color: currentColor;
+          background: transparent; border: 0; border-radius: 0; box-shadow: none;
+        }
+        .mobile-app-bar--appointment-page .mobile-app-bar__appointment-icon svg {
+          width: 21px; height: 21px; stroke-width: 1.8;
+        }
+        .mobile-app-bar--appointment-page .mobile-app-bar__appointment.is-active .mobile-app-bar__appointment-icon { box-shadow: none; }
+      }
+      @media (max-width: 380px) {
+        .appointment-form-card { padding: 20px 14px !important; }
+        .appointment-sidebar > div { padding: 20px !important; }
+        .mobile-app-bar__item, .mobile-app-bar__appointment { font-size: 9px !important; }
+      }
     </style>
   </section>
   <script>
