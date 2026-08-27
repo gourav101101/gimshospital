@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminBlogController;
 use App\Http\Controllers\Admin\AdminDepartmentController;
 use App\Http\Controllers\Admin\AdminDoctorController;
+use App\Http\Controllers\Admin\AdminGalleryController;
 use App\Http\Controllers\Admin\AdminOperationsController;
 use App\Http\Controllers\Admin\AdminTestimonialController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -21,6 +22,7 @@ Route::get('/appointment', [PageController::class, 'appointment'])->name('appoin
 Route::post('/appointment', [PageController::class, 'storeAppointment'])->name('appointment.store');
 Route::get('/health-library', [PageController::class, 'healthLibrary'])->name('health-library');
 Route::get('/health-library/{blog:slug}', [PageController::class, 'healthArticle'])->name('health-article');
+Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
 Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/terms-of-service', [PageController::class, 'terms'])->name('terms');
 
@@ -42,6 +44,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('departments', AdminDepartmentController::class)->except('show');
         Route::resource('blogs', AdminBlogController::class)->except('show');
         Route::resource('testimonials', AdminTestimonialController::class)->except('show');
+        Route::resource('gallery', AdminGalleryController::class)->except('show');
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
     });
 });

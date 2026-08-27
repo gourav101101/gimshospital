@@ -7,6 +7,7 @@ use App\Models\Blog;
 use App\Models\ContactMessage;
 use App\Models\Department;
 use App\Models\Doctor;
+use App\Models\Gallery;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -43,6 +44,13 @@ class PageController extends Controller
         return view('services');
     }
 
+    public function gallery()
+    {
+        return view('gallery', [
+            'images' => Gallery::active()->ordered()->get(),
+        ]);
+    }
+
     public function contact()
     {
         return view('contact');
@@ -60,7 +68,7 @@ class PageController extends Controller
     {
         $validated = $request->validate([
             'patient_name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => ['required', 'digits:10'],
             'email' => ['nullable', 'email', 'max:255'],
             'age' => ['nullable', 'integer', 'min:1', 'max:120'],
             'gender' => ['nullable', 'in:male,female,other'],
@@ -91,7 +99,10 @@ class PageController extends Controller
 
         Appointment::create($validated);
 
-        return redirect()->route('appointment')->with('appointment_success', true);
+        return redirect()->route('appointment')->with([
+            'appointment_success' => true,
+            'wa_appointment' => $validated,
+        ]);
     }
 
     public function storeContactMessage(Request $request)
@@ -99,14 +110,17 @@ class PageController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => ['nullable', 'digits:10'],
             'subject' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string', 'max:3000'],
         ]);
 
         ContactMessage::create($validated);
 
-        return redirect()->route('contact')->with('contact_success', true);
+        return redirect()->route('contact')->with([
+            'contact_success' => true,
+            'wa_enquiry' => $validated,
+        ]);
     }
 
     public function healthLibrary()
